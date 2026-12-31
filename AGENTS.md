@@ -2,6 +2,13 @@
 
 把本仓库拖进你的 AI 编程工具（Antigravity / Cursor / Codex）时，AI 可通过本文件快速定位核心模块并安全扩展功能。
 
+## 本 fork 的工作约定
+
+- 后续 Cue 的开发、文档、测试和提交以 [alexyutao/Cue](https://github.com/alexyutao/Cue) 为工作仓库。
+- `origin` 指向 `alexyutao/Cue`；`upstream` 指向原作者仓库 `Mukicheung/Cue`，用于跟进上游更新。
+- 当前实施依据为 [夸克下载、本地整理与 Jellyfin 入库方案](docs/cue-quark-local-jellyfin-adaptation-plan.zh-CN.md)。
+- 按已确认流程复用原有入口、搜索、选源和磁力去重，接入夸克后增加本地临时下载、整理归档和 Jellyfin 扫描确认。
+
 ## 一、设计约束
 
 1. **零前端构建链**：Web 界面位于 `cinebridge/static/`（原生 `index.html` + `style.css` + `app.js`），修改后刷新浏览器即刻生效，不引入 Node/Webpack/Vite 打包步骤。
