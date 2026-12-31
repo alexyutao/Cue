@@ -94,6 +94,8 @@ Cue-Setup-x64-<版本>.exe
 
 扫描在 Cue 所在服务器执行，按所选网盘过滤结果。优先检查当前用户及系统的应用安装登记、32／64 位卸载登记、App Paths、运行进程可执行文件和常见安装目录；便携安装或未识别版本可手动指定路径。多个匹配结果展示版本与路径供选择，不默认选择不明版本。
 
+同时记录安装登记版本、启动器版本和实际运行模块版本。目标服务器实测存在“登记为新版本、运行模块仍是旧版本”的情况；控制适配器及能力测试以实际运行版本为依据。安装目录字段缺失时可从 DisplayIcon、App Paths 或运行进程路径补充定位，兼容安装在 D 盘等自定义位置的客户端。
+
 发现结果区分“已安装”“可启动”“已登录”“可接收下载任务”“可核对完成状态”。找到 EXE 仅表示发现客户端，不能据此宣称已具备自动下载能力。扫码建立的 Cue 云端登录与桌面客户端登录分别检查，并核对账户一致性。
 
 为 115 和夸克分别实现本地客户端控制适配器，验证以下能力：定位到正确的云端文件或目录、将任务加入客户端下载队列、设置本任务的临时保存路径、关联并查询下载任务、识别完成或失败状态、重启后恢复关联。优先使用经过实际验证的客户端协议、命令参数或本地接口；必要时单独评估对应版本的 Windows UI Automation 适配，版本变化后重新验证能力。
@@ -204,6 +206,8 @@ E:\Media\TV\美剧\剧名 (年份)\Season 00\剧名 S00E01.mkv
 
 地区目录沿用用户现有结构。联调时核对 Jellyfin 的电视剧库路径：各地区目录可以作为同一电视剧库的多个路径，使其下一级直接对应剧名目录。
 
+目标服务器实测已按地区建立独立电视剧库，并同时关联 NAS 和本地路径。该部署直接匹配既有地区库：电影、内地、美剧、韩剧的本地目录已经关联；日剧、英剧、港台的本地目录启用后应追加到对应既有库，保留其原有 NAS 路径。
+
 **代码修改位置。**
 
 | 模块 | 实施内容 |
@@ -261,6 +265,6 @@ E:\Media\TV\美剧\剧名 (年份)\Season 00\剧名 S00E01.mkv
 
 实现阶段运行仓库现有测试、Ruff 和前端语法检查，并补充上述阶段边界与恢复场景的测试。安装包、Windows 客户端控制、跨卷归档及实际夸克／Jellyfin 联调需单独验证；本方案不将源码阅读视为接口联调通过。
 
-本次仅在当前 Windows 11 开发机进行了安装登记／进程检查和默认 Jellyfin 公共接口探测：未发现匹配的网盘／Jellyfin 安装登记或运行进程，`127.0.0.1:8096` 未取得 Jellyfin 响应。该结果不代表用户的目标 Windows Server；客户端控制和目标服务器联调仍属于实施验收项。
+已在目标 Windows Server 2022 上完成环境核验，检测到夸克、115 和 Jellyfin 10.11.11；服务器内默认 Jellyfin 地址可用。用户提供的 Jellyfin 授权已通过媒体库读取测试，电影目录更新通知返回 HTTP 204。实际客户端投递和完整入库流程尚未验证，详见 [目标服务器核验报告](verification/windows-server-environment-2026-12-31.zh-CN.md)。初次 Windows 11 开发机探测结果不用于判断目标服务器环境。
 
 源码参考：[Cue 引擎](https://github.com/Mukicheung/Cue/blob/f20856dcb2d050d50b041ed569a000adc5fd8cb6/cinebridge/engine.py)、[存储及任务去重](https://github.com/Mukicheung/Cue/blob/f20856dcb2d050d50b041ed569a000adc5fd8cb6/cinebridge/core.py)、[HTTP 接口](https://github.com/Mukicheung/Cue/blob/f20856dcb2d050d50b041ed569a000adc5fd8cb6/cinebridge/app.py)、[Windows 打包入口](https://github.com/Mukicheung/Cue/blob/f20856dcb2d050d50b041ed569a000adc5fd8cb6/packaging/windows/build_win.sh)、[Jellyfin 电影命名](https://jellyfin.org/docs/general/server/media/movies/)、[Jellyfin 剧集命名](https://jellyfin.org/docs/general/server/media/shows/)、[Jellyfin API 定义](https://api.jellyfin.org/openapi/jellyfin-openapi-stable.json)。
