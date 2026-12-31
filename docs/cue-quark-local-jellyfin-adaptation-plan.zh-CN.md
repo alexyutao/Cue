@@ -2,6 +2,8 @@
 
 后续开发、文档、测试和提交以 [alexyutao/Cue](https://github.com/alexyutao/Cue) 为工作仓库；[Mukicheung/Cue](https://github.com/Mukicheung/Cue) 为上游仓库。本文件是该 fork 内的实施方案。
 
+阶段顺序、代码任务、接口与数据约定、测试及回退步骤见 [详细执行计划](../plans/cue-windows-quark-jellyfin-execution-plan.zh-CN.md)。本文件描述产品范围，详细执行计划用于跟踪实施与验收。
+
 本方案依据用户确认的流程整理，源码基线为 Cue 2.1.0、提交 `f20856dcb2d050d50b041ed569a000adc5fd8cb6`。当前交付为实施方案，Cue 源码和服务器配置尚未修改。
 
 本次修订纳入用户新增要求：交付 EXE 安装程序；首次打开先配置；支持 115、夸克、纯磁力三种选择；网盘扫码后自动发现本机客户端并通过客户端执行下载；临时和正式路径均可修改；采用 Jellyfin 命名规范；自动发现并测试本机 Jellyfin，默认地址为 `http://127.0.0.1:8096`。
