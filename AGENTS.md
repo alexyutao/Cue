@@ -6,8 +6,10 @@
 
 - 后续 Cue 的开发、文档、测试和提交以 [alexyutao/Cue](https://github.com/alexyutao/Cue) 为工作仓库。
 - `origin` 指向 `alexyutao/Cue`；`upstream` 指向原作者仓库 `Mukicheung/Cue`，用于跟进上游更新。
-- 当前实施依据为 [夸克下载、本地整理与 Jellyfin 入库方案](docs/cue-quark-local-jellyfin-adaptation-plan.zh-CN.md)。
-- 按已确认流程复用原有入口、搜索、选源和磁力去重，接入夸克后增加本地临时下载、整理归档和 Jellyfin 扫描确认。
+- 当前实施依据为 [Windows 安装、首次配置与夸克／Jellyfin 入库方案](docs/cue-quark-local-jellyfin-adaptation-plan.zh-CN.md)。
+- 交付 EXE 安装程序；首次打开进入配置，提供 115／夸克／纯磁力、网盘扫码、本地客户端自动发现、可修改路径和 Jellyfin 自动检测。
+- 按已确认流程复用原有入口、搜索、选源和磁力去重，云端完成后由所选本地网盘客户端下载到临时目录，再按 Jellyfin 规范整理归档并通知扫描。
+- 客户端发现、云端登录和下载控制分别验证；全流程配置完成前不自动启用新入库任务。Jellyfin 默认在服务器端检测 `http://127.0.0.1:8096`，扫描能力需验证有效授权。
 
 ## 一、设计约束
 
